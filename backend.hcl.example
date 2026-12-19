@@ -1,0 +1,12 @@
+# Copy to backend.hcl (git-ignored), fill in your own state bucket, then:
+#   terraform init -backend-config=backend.hcl
+#
+# The bucket should have versioning + default encryption enabled and
+# public access blocked. use_lockfile requires Terraform >= 1.10 for
+# native S3 locking; on older versions use a DynamoDB table instead
+# (dynamodb_table = "terraform-locks").
+bucket       = "my-company-terraform-state"
+key          = "eks-platform/dev/terraform.tfstate"
+region       = "eu-west-1"
+encrypt      = true
+use_lockfile = true
